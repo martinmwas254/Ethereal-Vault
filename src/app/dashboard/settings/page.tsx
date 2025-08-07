@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   Card,
   CardContent,
@@ -112,7 +113,9 @@ export default function SettingsPage() {
                         </ul>
                     </CardContent>
                     <CardFooter>
-                        <Button className="w-full">Upgrade Now</Button>
+                        <Button className="w-full" asChild>
+                            <Link href="/dashboard/premium">Upgrade Now</Link>
+                        </Button>
                     </CardFooter>
                 </Card>
             </div>
