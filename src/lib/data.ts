@@ -93,6 +93,16 @@ export const mockFiles: File[] = [
         folder: "videos",
     },
     {
+        id: "10",
+        name: "Product Demo.mp4",
+        type: "file",
+        fileType: "video",
+        owner: "shadcn",
+        modified: "2024-07-21",
+        size: "75.4 MB",
+        folder: "videos",
+    },
+    {
         id: "7",
         name: "Client Contacts.csv",
         type: "file",
