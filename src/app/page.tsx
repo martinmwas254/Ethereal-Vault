@@ -32,6 +32,13 @@ export default function LoginPage() {
       })
     }
   }
+  
+  const handleEmailLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Here you would normally handle email/password login
+    // For this prototype, we'll just navigate to the dashboard
+    router.push("/dashboard");
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -46,35 +53,37 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
-                required
-              />
-            </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-                <Link
-                  href="#"
-                  className="ml-auto inline-block text-sm underline"
-                >
-                  Forgot your password?
-                </Link>
+          <form onSubmit={handleEmailLogin}>
+            <div className="grid gap-4">
+              <div className="grid gap-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  required
+                />
               </div>
-              <Input id="password" type="password" required />
+              <div className="grid gap-2">
+                <div className="flex items-center">
+                  <Label htmlFor="password">Password</Label>
+                  <Link
+                    href="#"
+                    className="ml-auto inline-block text-sm underline"
+                  >
+                    Forgot your password?
+                  </Link>
+                </div>
+                <Input id="password" type="password" required />
+              </div>
+              <Button type="submit" className="w-full">
+                  Login
+              </Button>
             </div>
-            <Button type="submit" className="w-full" asChild>
-                <Link href="/dashboard">Login</Link>
-            </Button>
-            <Button variant="outline" className="w-full" onClick={handleGoogleLogin}>
-              Login with Google
-            </Button>
-          </div>
+          </form>
+          <Button variant="outline" className="w-full mt-4" onClick={handleGoogleLogin}>
+            Login with Google
+          </Button>
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{" "}
             <Link href="/signup" className="underline">
