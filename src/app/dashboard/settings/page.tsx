@@ -4,11 +4,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
+import { Button } from "@/components/ui/button"
+import { CheckIcon } from "lucide-react"
 
 export default function SettingsPage() {
     return (
@@ -63,7 +66,54 @@ export default function SettingsPage() {
                             </Label>
                             <Switch id="targeted-ads" />
                         </div>
+                        <Separator />
+                         <div className="flex items-center justify-between">
+                            <Label htmlFor="block-ads" className="flex flex-col space-y-1">
+                                <span>Block All Ads</span>
+                                <span className="text-xs font-normal text-muted-foreground">
+                                   Enjoy an ad-free experience (premium feature).
+                                </span>
+                            </Label>
+                            <Switch id="block-ads" />
+                        </div>
                     </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Upgrade to Premium</CardTitle>
+                        <CardDescription>
+                            Get more storage and an ad-free experience.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between p-4 rounded-lg border bg-secondary/50">
+                            <div>
+                                <h3 className="text-lg font-bold">Premium Plan</h3>
+                                <p className="text-sm text-muted-foreground">4TB Storage</p>
+                            </div>
+                            <div className="text-right">
+                                <p className="text-2xl font-bold">Ksh 5000</p>
+                                <p className="text-xs text-muted-foreground">per month</p>
+                            </div>
+                        </div>
+                        <ul className="space-y-2 text-sm text-muted-foreground">
+                            <li className="flex items-center gap-2">
+                                <CheckIcon className="h-4 w-4 text-primary" />
+                                <span>4TB of secure storage</span>
+                            </li>
+                            <li className="flex items-center gap-2">
+                                <CheckIcon className="h-4 w-4 text-primary" />
+                                <span>Ad-free experience</span>
+                            </li>
+                            <li className="flex items-center gap-2">
+                                <CheckIcon className="h-4 w-4 text-primary" />
+                                <span>Priority support</span>
+                            </li>
+                        </ul>
+                    </CardContent>
+                    <CardFooter>
+                        <Button className="w-full">Upgrade Now</Button>
+                    </CardFooter>
                 </Card>
             </div>
         </div>
