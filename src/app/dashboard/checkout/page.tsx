@@ -16,18 +16,29 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { CreditCard, KeyRound } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 export default function CheckoutPage() {
     const [paymentMethod, setPaymentMethod] = React.useState("credit-card");
     const [isProcessing, setIsProcessing] = React.useState(false);
+    const [isPinDialogOpen, setPinDialogOpen] = React.useState(false);
     const router = useRouter();
     const { toast } = useToast();
 
     const handleMpesaPayment = () => {
         setIsProcessing(true);
+        setPinDialogOpen(false);
         toast({
             title: "Processing Payment",
-            description: "Please check your phone to complete the M-Pesa payment.",
+            description: "Please wait while we confirm your M-Pesa payment.",
         });
 
         // Simulate a delay for the USSD push
@@ -39,10 +50,14 @@ export default function CheckoutPage() {
 
     const handlePayment = () => {
         if (paymentMethod === 'mpesa') {
-            handleMpesaPayment();
+            setPinDialogOpen(true);
         } else {
             // For credit card, we can just redirect for now
-            router.push('/dashboard/premium');
+            setIsProcessing(true)
+            setTimeout(() => {
+                setIsProcessing(false)
+                router.push('/dashboard/premium');
+            }, 1000)
         }
     }
 
@@ -126,6 +141,27 @@ export default function CheckoutPage() {
                     </Button>
                 </CardFooter>
             </Card>
+
+            <Dialog open={isPinDialogOpen} onOpenChange={setPinDialogOpen}>
+                <DialogContent className="sm:max-w-xs">
+                    <DialogHeader>
+                        <DialogTitle>Enter M-Pesa PIN</DialogTitle>
+                        <DialogDescription>
+                            Enter your M-Pesa PIN to complete the payment of Ksh 5000.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid gap-2">
+                            <Label htmlFor="pin" className="sr-only">M-Pesa PIN</Label>
+                            <Input id="pin" type="password" placeholder="****" />
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setPinDialogOpen(false)}>Cancel</Button>
+                        <Button onClick={handleMpesaPayment}>Confirm Payment</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </div>
     )
 }
