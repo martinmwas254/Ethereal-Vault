@@ -18,7 +18,6 @@ import { useToast } from "@/hooks/use-toast"
 export default function ProfilePage() {
   const { toast } = useToast()
 
-  // In a real app, this would come from your auth provider or API
   const [firstName, setFirstName] = React.useState("");
   const [lastName, setLastName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -28,10 +27,21 @@ export default function ProfilePage() {
   const [newPassword, setNewPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
 
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+        const user = JSON.parse(storedUser);
+        setFirstName(user.firstName || "");
+        setLastName(user.lastName || "");
+        setEmail(user.email || "");
+    }
+  }, []);
+
 
   const handleSaveChanges = () => {
-    // Here you would typically handle form submission, e.g., API call
-    // For this prototype, we just show a toast. The state is already updated via onChange.
+    const updatedUser = { firstName, lastName, email };
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+
     toast({
       title: "Profile Updated",
       description: "Your personal information has been saved.",

@@ -17,11 +17,22 @@ import { Logo } from "@/components/icons/logo"
 
 export default function SignupPage() {
   const router = useRouter()
+  const [firstName, setFirstName] = React.useState("")
+  const [lastName, setLastName] = React.useState("")
+  const [email, setEmail] = React.useState("")
 
   const handleEmailSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would normally handle email/password signup
-    // For this prototype, we'll just navigate to the dashboard
+    
+    // In a real app, this would be part of your auth response
+    const user = {
+        firstName,
+        lastName,
+        email,
+    };
+    // Persist user data to localStorage
+    localStorage.setItem("user", JSON.stringify(user));
+
     router.push("/dashboard");
   }
 
@@ -44,11 +55,11 @@ export default function SignupPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
                   <Label htmlFor="first-name">First name</Label>
-                  <Input id="first-name" placeholder="Max" required />
+                  <Input id="first-name" placeholder="Max" required value={firstName} onChange={(e) => setFirstName(e.target.value)} />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="last-name">Last name</Label>
-                  <Input id="last-name" placeholder="Robinson" required />
+                  <Input id="last-name" placeholder="Robinson" required value={lastName} onChange={(e) => setLastName(e.target.value)} />
                 </div>
               </div>
               <div className="grid gap-2">
@@ -58,6 +69,8 @@ export default function SignupPage() {
                   type="email"
                   placeholder="m@example.com"
                   required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div className="grid gap-2">
