@@ -72,7 +72,7 @@ export default function DashboardLayout({
                 Folders
               </Link>
               <Link
-                href="#"
+                href="/dashboard/trash"
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
               >
                 <Trash2 className="h-4 w-4" />
@@ -161,7 +161,7 @@ export default function DashboardLayout({
                   Folders
                 </Link>
                 <Link
-                  href="#"
+                  href="/dashboard/trash"
                   className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 >
                   <Trash2 className="h-5 w-5" />
