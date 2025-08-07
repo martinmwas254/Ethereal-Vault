@@ -9,10 +9,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function ProfilePage() {
+  const user = {
+    firstName: "shadcn",
+    lastName: "",
+    email: "m@example.com",
+    avatar: "https://placehold.co/100x100"
+  }
+
   return (
     <div>
       <h1 className="text-2xl font-bold mb-4">My Profile</h1>
@@ -27,8 +33,8 @@ export default function ProfilePage() {
           <CardContent>
             <div className="flex items-center space-x-4 mb-6">
               <Avatar className="h-20 w-20">
-                <AvatarImage src="https://placehold.co/100x100" data-ai-hint="person" />
-                <AvatarFallback>SC</AvatarFallback>
+                <AvatarImage src={user.avatar} data-ai-hint="person" />
+                <AvatarFallback>{user.firstName.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
               <Button variant="outline">Change Picture</Button>
             </div>
@@ -36,16 +42,16 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="first-name">First Name</Label>
-                  <Input id="first-name" defaultValue="Max" />
+                  <Input id="first-name" defaultValue={user.firstName} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="last-name">Last Name</Label>
-                  <Input id="last-name" defaultValue="Robinson" />
+                  <Input id="last-name" defaultValue={user.lastName} />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" defaultValue="m@example.com" />
+                <Input id="email" type="email" defaultValue={user.email} />
               </div>
             </form>
           </CardContent>
