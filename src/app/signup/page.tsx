@@ -14,26 +14,9 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Logo } from "@/components/icons/logo"
-import { useToast } from "@/hooks/use-toast"
-import { signInWithGoogle } from "@/lib/firebase"
 
 export default function SignupPage() {
   const router = useRouter()
-  const { toast } = useToast()
-
-  const handleGoogleSignup = async () => {
-    try {
-      await signInWithGoogle()
-      router.push("/dashboard")
-    } catch (error) {
-      console.error("Google signup failed", error)
-      toast({
-        title: "Signup Failed",
-        description: "Could not sign you up with Google. Please try again.",
-        variant: "destructive",
-      })
-    }
-  }
 
   const handleEmailSignup = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,9 +69,6 @@ export default function SignupPage() {
               </Button>
             </div>
           </form>
-          <Button variant="outline" className="w-full mt-4" onClick={handleGoogleSignup}>
-            Sign up with Google
-          </Button>
           <div className="mt-4 text-center text-sm">
             Already have an account?{" "}
             <Link href="/" className="underline">
