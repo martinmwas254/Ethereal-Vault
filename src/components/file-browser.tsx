@@ -70,7 +70,7 @@ const getFileIcon = (fileType?: string) => {
   }
 }
 
-export function FileBrowser() {
+export function FileBrowser({ folderName }: { folderName?: string }) {
   const [files, setFiles] = React.useState(mockFiles)
   const [searchTerm, setSearchTerm] = React.useState("")
   const [isUploadDialogOpen, setUploadDialogOpen] = React.useState(false)
@@ -78,6 +78,7 @@ export function FileBrowser() {
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null)
   const [uploadProgress, setUploadProgress] = React.useState(0)
   const [isUploading, setIsUploading] = React.useState(false)
+  const [fileToUpload, setFileToUpload] = React.useState<FileList | null>(null)
 
   const { toast } = useToast()
 
@@ -95,6 +96,18 @@ export function FileBrowser() {
   }
   
   const handleUpload = () => {
+    if (folderName === 'music' && fileToUpload) {
+        const file = fileToUpload[0];
+        if (file && file.type !== 'audio/mpeg') {
+            toast({
+                title: "Invalid File Type",
+                description: "Only MP3 files are allowed in the Music folder.",
+                variant: "destructive"
+            })
+            return;
+        }
+    }
+
     setIsUploading(true);
     const interval = setInterval(() => {
       setUploadProgress((prev) => {
@@ -103,6 +116,7 @@ export function FileBrowser() {
           setIsUploading(false);
           setUploadDialogOpen(false);
           setUploadProgress(0);
+          setFileToUpload(null);
           toast({
             title: "Upload Complete",
             description: "Your file has been successfully uploaded.",
@@ -142,16 +156,25 @@ export function FileBrowser() {
               <DialogTitle>Upload a File</DialogTitle>
               <DialogDescription>
                 Drag and drop your file here or click to browse.
+                {folderName === 'music' && <p className="text-sm text-blue-500 mt-1">Only .mp3 files are allowed in this folder.</p>}
               </DialogDescription>
             </DialogHeader>
-            <div className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted">
+            <div className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted relative">
+                <input 
+                    type="file" 
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setFileToUpload(e.target.files)}
+                    accept={folderName === 'music' ? '.mp3' : undefined}
+                />
                 <UploadCloud className="w-10 h-10 text-muted-foreground" />
-                <p className="mt-2 text-sm text-muted-foreground">Click or drag file to this area to upload</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                    {fileToUpload ? fileToUpload[0].name : "Click or drag file to this area to upload"}
+                </p>
             </div>
             {isUploading && <Progress value={uploadProgress} className="mt-2" />}
             <DialogFooter>
               <Button variant="outline" onClick={() => setUploadDialogOpen(false)}>Cancel</Button>
-              <Button onClick={handleUpload} disabled={isUploading}>
+              <Button onClick={handleUpload} disabled={isUploading || !fileToUpload}>
                 {isUploading ? "Uploading..." : "Upload"}
               </Button>
             </DialogFooter>

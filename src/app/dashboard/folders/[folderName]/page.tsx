@@ -30,7 +30,7 @@ export default function FolderPage({ params }: { params: { folderName: string } 
             <h1 className="text-2xl font-bold">Files in {capitalizedFolderName}</h1>
             <p className="text-muted-foreground">Manage files within this folder.</p>
             <div className="mt-8">
-              <FileBrowser />
+              <FileBrowser folderName={folderName} />
             </div>
         </div>
     )
