@@ -8,6 +8,78 @@ export type File = {
   owner: string
   modified: string
   size: string
+  folder?: string
 }
 
-export const mockFiles: File[] = []
+export const mockFiles: File[] = [
+    {
+        id: "1",
+        name: "Ethereal Echoes.mp3",
+        type: "file",
+        fileType: "audio",
+        owner: "shadcn",
+        modified: "2024-07-29",
+        size: "4.2 MB",
+        folder: "music",
+    },
+    {
+        id: "2",
+        name: "Midnight Mirage.mp3",
+        type: "file",
+        fileType: "audio",
+        owner: "shadcn",
+        modified: "2024-07-28",
+        size: "3.8 MB",
+        folder: "music",
+    },
+    {
+        id: "3",
+        name: "Celestial Serenade.mp3",
+        type: "file",
+        fileType: "audio",
+        owner: "shadcn",
+        modified: "2024-07-27",
+        size: "5.1 MB",
+        folder: "music",
+    },
+    {
+        id: "4",
+        name: "Project Brief.pdf",
+        type: "file",
+        fileType: "pdf",
+        owner: "Jane Doe",
+        modified: "2024-07-25",
+        size: "1.2 MB",
+        folder: "documents",
+    },
+    {
+        id: "5",
+        name: "Summer Vacation.jpg",
+        type: "file",
+        fileType: "image",
+        owner: "shadcn",
+        modified: "2024-07-24",
+        size: "2.5 MB",
+        folder: "pictures",
+    },
+     {
+        id: "6",
+        name: "Company All-Hands.mp4",
+        type: "file",
+        fileType: "video",
+        owner: "John Smith",
+        modified: "2024-07-22",
+        size: "128.7 MB",
+        folder: "videos",
+    },
+    {
+        id: "7",
+        name: "Client Contacts.csv",
+        type: "file",
+        fileType: "document",
+        owner: "shadcn",
+        modified: "2024-07-20",
+        size: "300 KB",
+        folder: "contacts",
+    },
+]

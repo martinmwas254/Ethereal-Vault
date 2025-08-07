@@ -71,7 +71,10 @@ const getFileIcon = (fileType?: string) => {
 }
 
 export function FileBrowser({ folderName }: { folderName?: string }) {
-  const [files, setFiles] = React.useState(mockFiles)
+  const [files, setFiles] = React.useState(() => {
+    if (!folderName || folderName === 'dashboard') return [];
+    return mockFiles.filter(file => file.folder === folderName);
+  });
   const [searchTerm, setSearchTerm] = React.useState("")
   const [isUploadDialogOpen, setUploadDialogOpen] = React.useState(false)
   const [isShareDialogOpen, setShareDialogOpen] = React.useState(false)
@@ -121,6 +124,20 @@ export function FileBrowser({ folderName }: { folderName?: string }) {
             title: "Upload Complete",
             description: "Your file has been successfully uploaded.",
           });
+          // Add the new file to the list
+          if(fileToUpload) {
+              const newFile: File = {
+                  id: (files.length + 1).toString(),
+                  name: fileToUpload[0].name,
+                  type: 'file',
+                  fileType: 'audio',
+                  owner: 'shadcn',
+                  modified: new Date().toISOString().split('T')[0],
+                  size: `${(fileToUpload[0].size / (1024 * 1024)).toFixed(1)} MB`,
+                  folder: folderName,
+              }
+              setFiles([...files, newFile])
+          }
           return 100;
         }
         return prev + 10;
@@ -131,6 +148,16 @@ export function FileBrowser({ folderName }: { folderName?: string }) {
   const filteredFiles = files.filter((file) =>
     file.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
+
+  const renderEmptyState = () => (
+    <div className="flex flex-col items-center justify-center py-16 text-center">
+        <Folder className="h-16 w-16 text-muted-foreground" />
+        <h3 className="mt-4 text-lg font-semibold">No files in this folder</h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+            Upload a file to get started.
+        </p>
+    </div>
+    )
 
   return (
     <>
@@ -181,7 +208,8 @@ export function FileBrowser({ folderName }: { folderName?: string }) {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="border shadow-sm rounded-lg mt-4">
+     {filteredFiles.length === 0 ? renderEmptyState() : (
+       <div className="border shadow-sm rounded-lg mt-4">
         <Table>
           <TableHeader>
             <TableRow>
@@ -238,6 +266,7 @@ export function FileBrowser({ folderName }: { folderName?: string }) {
           </TableBody>
         </Table>
       </div>
+     )}
 
        <Dialog open={isShareDialogOpen} onOpenChange={setShareDialogOpen}>
         <DialogContent className="sm:max-w-md">
