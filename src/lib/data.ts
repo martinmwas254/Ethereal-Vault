@@ -53,6 +53,16 @@ export const mockFiles: File[] = [
         folder: "documents",
     },
     {
+        id: "8",
+        name: "Q3 Financials.docx",
+        type: "file",
+        fileType: "document",
+        owner: "shadcn",
+        modified: "2024-07-26",
+        size: "850 KB",
+        folder: "documents",
+    },
+    {
         id: "5",
         name: "Summer Vacation.jpg",
         type: "file",
