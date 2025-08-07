@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -10,14 +13,62 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useToast } from "@/hooks/use-toast"
 
 export default function ProfilePage() {
-  const user = {
+  const { toast } = useToast()
+
+  const initialUser = {
     firstName: "shadcn",
-    lastName: "",
+    lastName: "User",
     email: "m@example.com",
     avatar: "https://placehold.co/100x100"
   }
+
+  const [firstName, setFirstName] = React.useState(initialUser.firstName);
+  const [lastName, setLastName] = React.useState(initialUser.lastName);
+  const [email, setEmail] = React.useState(initialUser.email);
+  const [currentPassword, setCurrentPassword] = React.useState('');
+  const [newPassword, setNewPassword] = React.useState('');
+  const [confirmPassword, setConfirmPassword] = React.useState('');
+
+
+  const handleSaveChanges = () => {
+    // Here you would typically handle form submission, e.g., API call
+    toast({
+      title: "Profile Updated",
+      description: "Your personal information has been saved.",
+    });
+  }
+
+  const handleUpdatePassword = () => {
+    if (newPassword !== confirmPassword) {
+      toast({
+        title: "Passwords do not match",
+        description: "Please ensure your new password and confirmation match.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (newPassword.length < 8) {
+       toast({
+        title: "Password is too short",
+        description: "Your new password must be at least 8 characters long.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Password Updated",
+      description: "Your password has been successfully updated.",
+    });
+    // Clear password fields after update
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+  }
+
 
   return (
     <div>
@@ -33,8 +84,8 @@ export default function ProfilePage() {
           <CardContent>
             <div className="flex items-center space-x-4 mb-6">
               <Avatar className="h-20 w-20">
-                <AvatarImage src={user.avatar} data-ai-hint="person" />
-                <AvatarFallback>{user.firstName.charAt(0).toUpperCase()}</AvatarFallback>
+                <AvatarImage src={initialUser.avatar} data-ai-hint="person" />
+                <AvatarFallback>{initialUser.firstName.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
               <Button variant="outline">Change Picture</Button>
             </div>
@@ -42,21 +93,21 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="first-name">First Name</Label>
-                  <Input id="first-name" defaultValue={user.firstName} />
+                  <Input id="first-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="last-name">Last Name</Label>
-                  <Input id="last-name" defaultValue={user.lastName} />
+                  <Input id="last-name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" defaultValue={user.email} />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
             </form>
           </CardContent>
           <CardFooter>
-            <Button>Save Changes</Button>
+            <Button onClick={handleSaveChanges}>Save Changes</Button>
           </CardFooter>
         </Card>
 
@@ -71,19 +122,19 @@ export default function ProfilePage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="current-password">Current Password</Label>
-              <Input id="current-password" type="password" />
+              <Input id="current-password" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="new-password">New Password</Label>
-              <Input id="new-password" type="password" />
+              <Input id="new-password" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="confirm-password">Confirm New Password</Label>
-              <Input id="confirm-password" type="password" />
+              <Input id="confirm-password" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             </div>
           </CardContent>
           <CardFooter>
-            <Button>Update Password</Button>
+            <Button onClick={handleUpdatePassword}>Update Password</Button>
           </CardFooter>
         </Card>
       </div>
