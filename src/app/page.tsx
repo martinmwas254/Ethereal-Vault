@@ -1,4 +1,6 @@
+"use client"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -10,8 +12,27 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Logo } from "@/components/icons/logo"
+import { signInWithGoogle } from "@/lib/firebase"
+import { useToast } from "@/hooks/use-toast"
 
 export default function LoginPage() {
+  const router = useRouter()
+  const { toast } = useToast()
+
+  const handleGoogleLogin = async () => {
+    try {
+      await signInWithGoogle()
+      router.push("/dashboard")
+    } catch (error) {
+      console.error("Google login failed", error)
+      toast({
+        title: "Login Failed",
+        description: "Could not log you in with Google. Please try again.",
+        variant: "destructive",
+      })
+    }
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="mx-auto max-w-sm w-full">
@@ -50,7 +71,7 @@ export default function LoginPage() {
             <Button type="submit" className="w-full" asChild>
                 <Link href="/dashboard">Login</Link>
             </Button>
-            <Button variant="outline" className="w-full">
+            <Button variant="outline" className="w-full" onClick={handleGoogleLogin}>
               Login with Google
             </Button>
           </div>
