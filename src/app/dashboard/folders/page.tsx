@@ -10,6 +10,7 @@ import {
   Folder as FolderIcon,
   Music,
   PlusCircle,
+  Plus,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -108,6 +109,13 @@ export default function FoldersPage() {
     setCreateDialogOpen(false)
   }
 
+  const handlePlusClick = (e: React.MouseEvent, folderName: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    // Here you would trigger the upload dialog, potentially pre-filled for the selected folder
+    alert(`Upload to ${folderName}`);
+  }
+
   return (
     <div>
       <div className="flex items-center justify-between">
@@ -171,12 +179,15 @@ export default function FoldersPage() {
       <p className="text-muted-foreground">Your folders are listed here.</p>
       <div className="grid gap-4 mt-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {folders.map((folder) => (
-          <Link key={folder.name} href={`/dashboard/folders/${folder.name.toLowerCase()}`}>
-            <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <Link key={folder.name} href={`/dashboard/folders/${folder.name.toLowerCase()}`} className="group block">
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow relative">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   {folder.name}
                 </CardTitle>
+                <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => handlePlusClick(e, folder.name)}>
+                  <Plus className="h-4 w-4" />
+                </Button>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center justify-center pt-4">
