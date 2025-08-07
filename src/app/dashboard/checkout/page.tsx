@@ -30,10 +30,20 @@ export default function CheckoutPage() {
     const [paymentMethod, setPaymentMethod] = React.useState("credit-card");
     const [isProcessing, setIsProcessing] = React.useState(false);
     const [isPinDialogOpen, setPinDialogOpen] = React.useState(false);
+    const [pin, setPin] = React.useState("");
     const router = useRouter();
     const { toast } = useToast();
 
     const handleMpesaPayment = () => {
+        if (pin !== '1234') {
+            toast({
+                title: "Incorrect PIN",
+                description: "The M-Pesa PIN you entered is incorrect. Please try again.",
+                variant: "destructive",
+            });
+            return;
+        }
+
         setIsProcessing(true);
         setPinDialogOpen(false);
         toast({
@@ -153,7 +163,7 @@ export default function CheckoutPage() {
                     <div className="grid gap-4 py-4">
                         <div className="grid gap-2">
                             <Label htmlFor="pin" className="sr-only">M-Pesa PIN</Label>
-                            <Input id="pin" type="password" placeholder="****" />
+                            <Input id="pin" type="password" placeholder="****" value={pin} onChange={(e) => setPin(e.target.value)} />
                         </div>
                     </div>
                     <DialogFooter>
@@ -164,4 +174,3 @@ export default function CheckoutPage() {
             </Dialog>
         </div>
     )
-}
