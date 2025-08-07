@@ -18,16 +18,12 @@ import { useToast } from "@/hooks/use-toast"
 export default function ProfilePage() {
   const { toast } = useToast()
 
-  const initialUser = {
-    firstName: "shadcn",
-    lastName: "User",
-    email: "m@example.com",
-    avatar: "https://placehold.co/100x100"
-  }
+  // In a real app, this would come from your auth provider or API
+  const [firstName, setFirstName] = React.useState("John");
+  const [lastName, setLastName] = React.useState("Doe");
+  const [email, setEmail] = React.useState("john.doe@example.com");
+  const [avatar, setAvatar] = React.useState("https://placehold.co/100x100");
 
-  const [firstName, setFirstName] = React.useState(initialUser.firstName);
-  const [lastName, setLastName] = React.useState(initialUser.lastName);
-  const [email, setEmail] = React.useState(initialUser.email);
   const [currentPassword, setCurrentPassword] = React.useState('');
   const [newPassword, setNewPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
@@ -35,6 +31,7 @@ export default function ProfilePage() {
 
   const handleSaveChanges = () => {
     // Here you would typically handle form submission, e.g., API call
+    // For this prototype, we just show a toast. The state is already updated via onChange.
     toast({
       title: "Profile Updated",
       description: "Your personal information has been saved.",
@@ -84,8 +81,8 @@ export default function ProfilePage() {
           <CardContent>
             <div className="flex items-center space-x-4 mb-6">
               <Avatar className="h-20 w-20">
-                <AvatarImage src={initialUser.avatar} data-ai-hint="person" />
-                <AvatarFallback>{initialUser.firstName.charAt(0).toUpperCase()}</AvatarFallback>
+                <AvatarImage src={avatar} data-ai-hint="person" />
+                <AvatarFallback>{firstName.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
               <Button variant="outline">Change Picture</Button>
             </div>

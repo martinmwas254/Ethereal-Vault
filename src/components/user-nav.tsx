@@ -14,9 +14,10 @@ import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export function UserNav() {
+  // In a real app, this would come from your auth provider or API
   const user = {
-    name: "shadcn",
-    email: "m@example.com",
+    name: "John Doe",
+    email: "john.doe@example.com",
     avatar: "https://placehold.co/100x100"
   }
 
