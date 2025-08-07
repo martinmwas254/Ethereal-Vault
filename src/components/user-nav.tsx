@@ -16,8 +16,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 export function UserNav() {
   // In a real app, this would come from your auth provider or API
   const user = {
-    name: "John Doe",
-    email: "john.doe@example.com",
+    name: "My Account",
+    email: "your@email.com",
     avatar: "https://placehold.co/100x100"
   }
 
@@ -27,7 +27,7 @@ export function UserNav() {
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-9 w-9">
             <AvatarImage src={user.avatar} alt={`@${user.name}`} data-ai-hint="person" />
-            <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
+            <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>

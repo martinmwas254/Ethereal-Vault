@@ -19,9 +19,9 @@ export default function ProfilePage() {
   const { toast } = useToast()
 
   // In a real app, this would come from your auth provider or API
-  const [firstName, setFirstName] = React.useState("John");
-  const [lastName, setLastName] = React.useState("Doe");
-  const [email, setEmail] = React.useState("john.doe@example.com");
+  const [firstName, setFirstName] = React.useState("");
+  const [lastName, setLastName] = React.useState("");
+  const [email, setEmail] = React.useState("");
   const [avatar, setAvatar] = React.useState("https://placehold.co/100x100");
 
   const [currentPassword, setCurrentPassword] = React.useState('');
@@ -82,7 +82,7 @@ export default function ProfilePage() {
             <div className="flex items-center space-x-4 mb-6">
               <Avatar className="h-20 w-20">
                 <AvatarImage src={avatar} data-ai-hint="person" />
-                <AvatarFallback>{firstName.charAt(0).toUpperCase()}</AvatarFallback>
+                <AvatarFallback>{firstName ? firstName.charAt(0).toUpperCase() : 'U'}</AvatarFallback>
               </Avatar>
               <Button variant="outline">Change Picture</Button>
             </div>
@@ -90,16 +90,16 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="first-name">First Name</Label>
-                  <Input id="first-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+                  <Input id="first-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Your first name"/>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="last-name">Last Name</Label>
-                  <Input id="last-name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+                  <Input id="last-name" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Your last name"/>
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com"/>
               </div>
             </form>
           </CardContent>

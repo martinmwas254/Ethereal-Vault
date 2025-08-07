@@ -131,7 +131,7 @@ export function FileBrowser({ folderName }: { folderName?: string }) {
                   name: fileToUpload[0].name,
                   type: 'file',
                   fileType: 'audio',
-                  owner: 'shadcn',
+                  owner: 'Me',
                   modified: new Date().toISOString().split('T')[0],
                   size: `${(fileToUpload[0].size / (1024 * 1024)).toFixed(1)} MB`,
                   folder: folderName,
