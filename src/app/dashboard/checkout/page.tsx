@@ -1,4 +1,6 @@
+"use client"
 import Link from "next/link"
+import * as React from "react"
 import {
   Card,
   CardContent,
@@ -14,6 +16,8 @@ import { Separator } from "@/components/ui/separator"
 import { CreditCard, KeyRound } from "lucide-react"
 
 export default function CheckoutPage() {
+    const [paymentMethod, setPaymentMethod] = React.useState("credit-card");
+
     return (
         <div className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)]">
             <Card className="w-full max-w-lg">
@@ -38,11 +42,11 @@ export default function CheckoutPage() {
                     <div className="grid gap-4">
                         <Label>Payment Method</Label>
                         <div className="grid grid-cols-2 gap-4">
-                            <Button variant="outline">
+                            <Button variant={paymentMethod === 'credit-card' ? 'default' : 'outline'} onClick={() => setPaymentMethod('credit-card')}>
                                 <CreditCard className="mr-2 h-4 w-4" />
                                 Credit Card
                             </Button>
-                             <Button variant="outline">
+                             <Button variant={paymentMethod === 'mpesa' ? 'default' : 'outline'} onClick={() => setPaymentMethod('mpesa')}>
                                 <svg xmlns="http://www.w3.org/2000/svg"  width="24" height="24" viewBox="0 0 16 16" fill="none" className="mr-2 h-4 w-4">
                                 <path d="M12.247 9.873c0 .35-.113.666-.338.948-.225.282-.52.423-.885.423-.338 0-.63-.134-.878-.403-.247-.269-.37-.589-.37-.961 0-.325.088-.603.262-.836.175-.232.427-.348.756-.348.282 0 .523.091.721.273.2.182.299.42.299.704h.431zm-1.129 3.033c-.45 0-.85-.067-1.2-.2-.35-.134-.644-.33-.885-.59a2.3 2.3 0 01-.582-.885c-.134-.35-.2-.731-.2-1.144 0-.46.07-.881.211-1.265.14-.384.354-.711.639-.98.284-.27.62-.477.993-.62.373-.142.775-.214 1.207-.214.39 0 .742.052 1.058.157.316.105.59.27.82.494l-.324.384c-.182-.164-.38-.288-.59-.37a2.04 2.04 0 00-.672-.13c-.35 0-.663.07-.94.208-.276.139-.504.338-.684.598-.18.26-.27.568-.27.925 0 .373.102.692.308.956.205.264.48.396.822.396.225 0 .43-.046.615-.137.185-.091.35-.229.494-.415l.338.37c-.206.26-.46.463-.765.611-.304.148-.646.222-1.025.222zm-4.706-3.033c0 .35-.113.666-.338.948-.225.282-.52.423-.885.423-.338 0-.63-.134-.878-.403-.247-.269-.37-.589-.37-.961 0-.325.088-.603.262-.836.175-.232.427-.348.756-.348.282 0 .523.091.721.273.2.182.299.42.299.704h.431zm-1.128 3.033c-.45 0-.85-.067-1.2-.2-.35-.134-.644-.33-.885-.59a2.3 2.3 0 01-.582-.885c-.134-.35-.2-.731-.2-1.144 0-.46.07-.881.211-1.265.14-.384.354-.711.639-.98.284-.27.62-.477.993-.62.373-.142.775-.214 1.207-.214.39 0 .742.052 1.058.157.316.105.59.27.82.494l-.324.384c-.182-.164-.38-.288-.59-.37a2.04 2.04 0 00-.672-.13c-.35 0-.663.07-.94.208-.276.139-.504.338-.684.598-.18.26-.27.568-.27.925 0 .373.102.692.308.956.205.264.48.396.822.396.225 0 .43-.046.615-.137.185-.091.35-.229.494-.415l.338.37c-.206.26-.46.463-.765.611-.304.148-.646.222-1.025.222zm-3.264-5.326h.423V6.2h-.423v1.377zm-.05 1.545c-.015.11-.022.228-.022.353v.15h-.93v-.157c0-.282.048-.54.144-.773.097-.233.242-.423.438-.57l.47-.362V7.47h.416v.33l-.43.338c-.14.11-.25.242-.327.396-.076.153-.115.32-.115.498v.11zm1.745 2.158V6.2h-.423v3.85h.423v-.89h.015l.383.89h.445l-.423-.96.438-.89h-.463l-.398.863-.015-.863zm5.66 1.25H2.38V4.896h11.24v6.982h.001zM1.957 4.57h12.086V2.6H1.957v1.97zM0 1.957v12.086h16V1.957H0z" fill="currentColor"/>
                                 </svg>
@@ -51,26 +55,39 @@ export default function CheckoutPage() {
                         </div>
                     </div>
                      <Separator />
-                    <div className="grid gap-4">
-                        <div className="grid gap-2">
-                            <Label htmlFor="card-number">Card Number</Label>
-                            <Input id="card-number" placeholder="**** **** **** ****" />
+                    {paymentMethod === 'credit-card' && (
+                        <div className="grid gap-4">
+                            <div className="grid gap-2">
+                                <Label htmlFor="card-number">Card Number</Label>
+                                <Input id="card-number" placeholder="**** **** **** ****" />
+                            </div>
+                            <div className="grid grid-cols-3 gap-4">
+                                <div className="grid gap-2">
+                                    <Label htmlFor="expiry">Expires</Label>
+                                    <Input id="expiry" placeholder="MM/YY" />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="cvc">CVC</Label>
+                                    <Input id="cvc" placeholder="123" />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="zip">ZIP</Label>
+                                    <Input id="zip" placeholder="94103" />
+                                </div>
+                            </div>
                         </div>
-                        <div className="grid grid-cols-3 gap-4">
+                    )}
+                    {paymentMethod === 'mpesa' && (
+                        <div className="grid gap-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="expiry">Expires</Label>
-                                <Input id="expiry" placeholder="MM/YY" />
+                                <Label htmlFor="phone-number">Phone Number</Label>
+                                <Input id="phone-number" placeholder="0712 345 678" />
                             </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="cvc">CVC</Label>
-                                <Input id="cvc" placeholder="123" />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="zip">ZIP</Label>
-                                <Input id="zip" placeholder="94103" />
-                            </div>
+                            <p className="text-xs text-muted-foreground">
+                                You will receive a prompt on your phone to complete the payment.
+                            </p>
                         </div>
-                    </div>
+                    )}
                 </CardContent>
                 <CardFooter className="flex justify-between">
                      <Button variant="outline" asChild>
