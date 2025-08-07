@@ -17,7 +17,7 @@ export default function PremiumPage() {
                     <div className="flex justify-center mb-4">
                         <CheckCircle2 className="w-16 h-16 text-green-500" />
                     </div>
-                    <CardTitle className="text-3xl">Congratulations!</CardTitle>
+                    <CardTitle className="text-3xl">Congratulations, shadcn!</CardTitle>
                     <CardDescription className="text-lg">
                         You have successfully upgraded to Ethereal Vault Premium.
                     </CardDescription>
