@@ -12,14 +12,6 @@ import {
 
 import { Button } from "@/components/ui/button"
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import {
   Sheet,
   SheetContent,
   SheetTrigger,
@@ -81,18 +73,6 @@ export default function DashboardLayout({
             </nav>
           </div>
           <div className="mt-auto p-4">
-            <Card>
-              <CardHeader className="p-4">
-                <CardTitle>Storage</CardTitle>
-                <CardDescription>
-                  You are using 64 GB of 256 GB.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="p-4 pt-0">
-                <Progress value={25} aria-label="25% used" />
-              </CardContent>
-            </Card>
-
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="ghost" className="w-full justify-start gap-3 mt-4">
@@ -114,9 +94,11 @@ export default function DashboardLayout({
               </SheetContent>
             </Sheet>
 
-            <Button variant="ghost" className="w-full justify-start gap-3 mt-1">
-              <Settings className="h-4 w-4" />
-              Settings
+            <Button variant="ghost" className="w-full justify-start gap-3 mt-1" asChild>
+              <Link href="/dashboard/settings">
+                <Settings className="h-4 w-4" />
+                Settings
+              </Link>
             </Button>
           </div>
         </nav>
@@ -168,7 +150,7 @@ export default function DashboardLayout({
                   Trash
                 </Link>
                  <Link
-                  href="#"
+                  href="/dashboard/settings"
                   className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 >
                   <Settings className="h-5 w-5" />
