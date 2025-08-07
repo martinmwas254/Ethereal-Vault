@@ -12,9 +12,12 @@ import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, Star } from "lucide-react"
 
 export default function SettingsPage() {
+    // This is a mock state. In a real app, you'd get this from your backend/auth.
+    const isPremium = true; 
+
     return (
         <div>
             <h1 className="text-2xl font-bold mb-4">Settings</h1>
@@ -23,11 +26,11 @@ export default function SettingsPage() {
                     <CardHeader>
                         <CardTitle>Storage</CardTitle>
                         <CardDescription>
-                          You are using 64 GB of 256 GB.
+                          You are using {isPremium ? '64 GB of 4 TB' : '64 GB of 256 GB'}.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Progress value={25} aria-label="25% used" />
+                        <Progress value={isPremium ? 1.6 : 25} aria-label="storage used" />
                     </CardContent>
                 </Card>
                  <Card>
@@ -65,7 +68,7 @@ export default function SettingsPage() {
                                    Allow us to use your data for targeted ads.
                                 </span>
                             </Label>
-                            <Switch id="targeted-ads" />
+                            <Switch id="targeted-ads" disabled={isPremium} />
                         </div>
                         <Separator />
                          <div className="flex items-center justify-between">
@@ -75,49 +78,52 @@ export default function SettingsPage() {
                                    Enjoy an ad-free experience (premium feature).
                                 </span>
                             </Label>
-                            <Switch id="block-ads" />
+                            <Switch id="block-ads" checked={isPremium} disabled={!isPremium} />
                         </div>
                     </CardContent>
                 </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Upgrade to Premium</CardTitle>
-                        <CardDescription>
-                            Get more storage and an ad-free experience.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="flex items-center justify-between p-4 rounded-lg border bg-secondary/50">
-                            <div>
-                                <h3 className="text-lg font-bold">Premium Plan</h3>
-                                <p className="text-sm text-muted-foreground">4TB Storage</p>
+                
+                {!isPremium && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Upgrade to Premium</CardTitle>
+                            <CardDescription>
+                                Get more storage and an ad-free experience.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="flex items-center justify-between p-4 rounded-lg border bg-secondary/50">
+                                <div>
+                                    <h3 className="text-lg font-bold">Premium Plan</h3>
+                                    <p className="text-sm text-muted-foreground">4TB Storage</p>
+                                </div>
+                                <div className="text-right">
+                                    <p className="text-2xl font-bold">Ksh 5000</p>
+                                    <p className="text-xs text-muted-foreground">per month</p>
+                                </div>
                             </div>
-                            <div className="text-right">
-                                <p className="text-2xl font-bold">Ksh 5000</p>
-                                <p className="text-xs text-muted-foreground">per month</p>
-                            </div>
-                        </div>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li className="flex items-center gap-2">
-                                <CheckIcon className="h-4 w-4 text-primary" />
-                                <span>4TB of secure storage</span>
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <CheckIcon className="h-4 w-4 text-primary" />
-                                <span>Ad-free experience</span>
-                            </li>
-                            <li className="flex items-center gap-2">
-                                <CheckIcon className="h-4 w-4 text-primary" />
-                                <span>Priority support</span>
-                            </li>
-                        </ul>
-                    </CardContent>
-                    <CardFooter>
-                        <Button className="w-full" asChild>
-                            <Link href="/dashboard/checkout">Upgrade Now</Link>
-                        </Button>
-                    </CardFooter>
-                </Card>
+                            <ul className="space-y-2 text-sm text-muted-foreground">
+                                <li className="flex items-center gap-2">
+                                    <CheckIcon className="h-4 w-4 text-primary" />
+                                    <span>4TB of secure storage</span>
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <CheckIcon className="h-4 w-4 text-primary" />
+                                    <span>Ad-free experience</span>
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <CheckIcon className="h-4 w-4 text-primary" />
+                                    <span>Priority support</span>
+                                </li>
+                            </ul>
+                        </CardContent>
+                        <CardFooter>
+                            <Button className="w-full" asChild>
+                                <Link href="/dashboard/checkout">Upgrade Now</Link>
+                            </Button>
+                        </CardFooter>
+                    </Card>
+                )}
             </div>
         </div>
     )

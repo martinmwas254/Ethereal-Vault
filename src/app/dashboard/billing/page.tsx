@@ -18,8 +18,12 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
+import { Star } from "lucide-react"
 
 export default function BillingPage() {
+    // This is a mock state. In a real app, you'd get this from your backend/auth.
+    const isPremium = true;
+
     return (
         <div>
             <h1 className="text-2xl font-bold mb-4">Billing</h1>
@@ -28,18 +32,27 @@ export default function BillingPage() {
                     <CardHeader>
                         <CardTitle>Current Plan</CardTitle>
                         <CardDescription>
-                          You are currently on the Free plan.
+                          You are currently on the {isPremium ? 'Premium' : 'Free'} plan.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="flex items-center justify-between p-4 rounded-lg border bg-secondary/50">
+                         <div className="flex items-center justify-between p-4 rounded-lg border bg-secondary/50">
                             <div>
-                                <h3 className="text-lg font-bold">Free Plan</h3>
-                                <p className="text-sm text-muted-foreground">256GB Storage</p>
+                                {isPremium ? (
+                                    <div className="flex items-center gap-2">
+                                        <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
+                                        <h3 className="text-lg font-bold">Premium Plan</h3>
+                                    </div>
+                                ) : (
+                                    <h3 className="text-lg font-bold">Free Plan</h3>
+                                )}
+                                <p className="text-sm text-muted-foreground pl-7">{isPremium ? '4TB' : '256GB'} Storage</p>
                             </div>
-                            <Button variant="outline" asChild>
-                               <Link href="/dashboard/settings">Upgrade</Link>
-                            </Button>
+                            {!isPremium && (
+                                <Button variant="outline" asChild>
+                                    <Link href="/dashboard/settings">Upgrade</Link>
+                                </Button>
+                            )}
                         </div>
                     </CardContent>
                 </Card>
