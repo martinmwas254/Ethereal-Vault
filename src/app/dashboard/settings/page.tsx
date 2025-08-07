@@ -114,7 +114,7 @@ export default function SettingsPage() {
                     </CardContent>
                     <CardFooter>
                         <Button className="w-full" asChild>
-                            <Link href="/dashboard/premium">Upgrade Now</Link>
+                            <Link href="/dashboard/checkout">Upgrade Now</Link>
                         </Button>
                     </CardFooter>
                 </Card>
