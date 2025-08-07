@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
   Contact,
   FileImage,
@@ -155,6 +156,7 @@ export default function FoldersPage() {
                     <SelectItem value="pictures">Pictures</SelectItem>
                     <SelectItem value="videos">Videos</SelectItem>
                     <SelectItem value="contacts">Contacts</SelectItem>
+                    <SelectItem value="default">Default</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -169,18 +171,20 @@ export default function FoldersPage() {
       <p className="text-muted-foreground">Your folders are listed here.</p>
       <div className="grid gap-4 mt-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {folders.map((folder) => (
-          <Card key={folder.name} className="cursor-pointer hover:shadow-lg transition-shadow">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                {folder.name}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-center pt-4">
-                {folder.icon}
-              </div>
-            </CardContent>
-          </Card>
+          <Link key={folder.name} href={`/dashboard/folders/${folder.name.toLowerCase()}`}>
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  {folder.name}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-center pt-4">
+                  {folder.icon}
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
     </div>
