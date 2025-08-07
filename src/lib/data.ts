@@ -72,6 +72,16 @@ export const mockFiles: File[] = [
         size: "2.5 MB",
         folder: "pictures",
     },
+    {
+        id: "9",
+        name: "Team Photo.png",
+        type: "file",
+        fileType: "image",
+        owner: "shadcn",
+        modified: "2024-07-23",
+        size: "3.1 MB",
+        folder: "pictures",
+    },
      {
         id: "6",
         name: "Company All-Hands.mp4",
